@@ -253,3 +253,10 @@ textarea { resize: vertical; min-height: 120px; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js .revelar { opacity: 1; transform: none; }
 }
+
+/* Ajuste móvil: nada debe ensanchar la pantalla (dic 2026) */
+.grano { inset: 0; animation: granoPos 1.2s steps(6) infinite; }
+@keyframes granoPos { 0%{background-position:0 0} 20%{background-position:-12px 9px} 40%{background-position:8px -12px} 60%{background-position:-9px -4px} 80%{background-position:12px 12px} 100%{background-position:0 0} }
+.hero { overflow: hidden; overflow: clip; position: relative; }
+.cinta { max-width: 100vw; }
+html, body { max-width: 100%; }
