@@ -681,36 +681,36 @@ const ES27=q.get('anio')==='2027'||(q.get('anio')!=='2026'&&Date.now()>=CAMBIO);
 /* Precios: [2026, 2027]. null = no disponible ese año. a = precio antes (tachado) */
 const T={
  paquetes:[
-  {n:'Kit Emprendedor',d:'Logo profesional + tarjeta de presentación. Ideal para empezar con identidad sólida.',p:[100000,200000],a:[120000,230000]},
-  {n:'Pack Redes Básico',d:'3 flyers básicos optimizados para activar y dar consistencia a tu perfil.',p:[130000,160000],a:[150000,180000]},
-  {n:'Pack Redes Pro',d:'5 flyers premium con alta composición visual y jerarquía estratégica.',p:[300000,390000],a:[350000,450000],et:'Más popular',top:1},
-  {n:'Pack Contenido Digital',d:'5 flyers premium + 2 reels básicos. Cobertura completa entre estáticos y video.',p:[400000,540000],a:[470000,630000]},
-  {n:'Kit Marca + Contenido',d:'Branding completo + 5 flyers premium. Identidad integral y presencia digital lista.',p:[480000,780000],a:[550000,900000]},
-  {n:'Pack Presencia Pro',d:'Branding completo + 5 flyers premium + 3 reels. Imagen de alto nivel desde el día uno.',p:[600000,990000],a:[710000,1170000],et:'Todo en uno'},
-  {n:'Pack Video Local',d:'5 videos publicitarios 9:16 con tu material real + IA, voz, música y subtítulos. Entrega en 48 horas.',p:[null,300000],et:'Nuevo'}
+  {n:'Kit Emprendedor',d:'Logo profesional + tarjeta de presentación. Ideal para empezar con identidad sólida.',p:[100000,140000],a:[120000,null]},
+  {n:'Pack Redes Básico',d:'3 flyers básicos optimizados para activar y dar consistencia a tu perfil.',p:[130000,100000],a:[150000,null]},
+  {n:'Pack Redes Pro',d:'5 flyers premium con alta composición visual y jerarquía estratégica.',p:[300000,240000],a:[350000,null],et:'Más popular',top:1},
+  {n:'Pack Contenido Digital',d:'5 flyers premium + 2 reels básicos. Cobertura completa entre estáticos y video.',p:[400000,340000],a:[470000,null]},
+  {n:'Kit Marca + Contenido',d:'Branding completo + 5 flyers premium. Identidad integral y presencia digital lista.',p:[480000,520000],a:[550000,null]},
+  {n:'Pack Presencia Pro',d:'Branding completo + 5 flyers premium + 3 reels. Imagen de alto nivel desde el día uno.',p:[600000,660000],a:[710000,null],et:'Todo en uno'},
+  {n:'Pack Video Local',d:'5 videos publicitarios 9:16 con tu material real + IA, voz, música y subtítulos. Entrega en 48 horas.',p:[null,220000],et:'Nuevo'}
  ],
  servicios:[
   {n:'Logo profesional',d:'Identidad principal adaptable a redes y uso comercial.',p:[60000,150000]},
   {n:'Branding completo',d:'Logo + paleta de colores + tipografías + concepto visual de marca.',p:[200000,450000],top:1,et:'Recomendado'},
-  {n:'Tarjeta de presentación',d:'Doble cara, lista para impresión.',p:[60000,80000]},
-  {n:'Flyer básico',d:'Diseño simple optimizado para redes sociales.',p:[50000,60000]},
-  {n:'Flyer premium',d:'Diseño creativo de impacto con composición estratégica.',p:[70000,90000]},
-  {n:'PDF / documento',d:'Maquetación editorial o comercial profesional.',p:[120000,150000],desde:1},
-  {n:'Animación base',d:'Animación simple: GIF o video corto dinámico.',p:[60000,80000],desde:1},
-  {n:'Reel básico',d:'Video vertical con cortes ágiles, música y subtítulos.',p:[60000,90000]},
-  {n:'Reel creativo / motion',d:'Video dinámico con efectos visuales, animación y ritmo de impacto.',p:[120000,180000]}
+  {n:'Tarjeta de presentación',d:'Doble cara, lista para impresión.',p:[60000,60000]},
+  {n:'Flyer básico',d:'Diseño simple optimizado para redes sociales.',p:[50000,40000]},
+  {n:'Flyer premium',d:'Diseño creativo de impacto con composición estratégica.',p:[70000,60000]},
+  {n:'PDF / documento',d:'Maquetación editorial o comercial profesional.',p:[120000,100000],desde:1},
+  {n:'Animación base',d:'Animación simple: GIF o video corto dinámico.',p:[60000,60000],desde:1},
+  {n:'Reel básico',d:'Video vertical con cortes ágiles, música y subtítulos.',p:[60000,60000]},
+  {n:'Reel creativo / motion',d:'Video dinámico con efectos visuales, animación y ritmo de impacto.',p:[120000,120000]}
  ],
  web:[
-  {n:'Landing Express',d:'1 página adaptada a celular, botón de WhatsApp, formulario y portafolio. Lista en 5 a 7 días.',p:[600000,600000],desde:1},
-  {n:'Pack Negocio Digital',d:'Landing Express + WhatsApp Pro + automatización de formularios + QR para tu local.',p:[850000,850000],top:1,et:'Más completo'},
-  {n:'Web Profesional',d:'Hasta 5 secciones o páginas, SEO básico y conexión de tu dominio.',p:[1200000,1200000],desde:1},
-  {n:'WhatsApp Pro',d:'Catálogo de WhatsApp Business, respuestas rápidas, enlace directo y QR.',p:[150000,150000]},
-  {n:'Automatización de formularios',d:'Cada pedido llega a tu hoja de Google y te avisa al correo.',p:[200000,200000]},
+  {n:'Landing Express',d:'1 página adaptada a celular, botón de WhatsApp, formulario y portafolio. Lista en 5 a 7 días.',p:[600000,500000],desde:1},
+  {n:'Pack Negocio Digital',d:'Landing Express + WhatsApp Pro + automatización de formularios + QR para tu local.',p:[850000,700000],top:1,et:'Más completo'},
+  {n:'Web Profesional',d:'Hasta 5 secciones o páginas, SEO básico y conexión de tu dominio.',p:[1200000,900000],desde:1},
+  {n:'WhatsApp Pro',d:'Catálogo de WhatsApp Business, respuestas rápidas, enlace directo y QR.',p:[150000,100000]},
+  {n:'Automatización de formularios',d:'Cada pedido llega a tu hoja de Google y te avisa al correo.',p:[200000,140000]},
   {n:'Mantenimiento web',d:'Cambios menores y revisión mensual de tu página.',p:[60000,60000],mes:1}
  ],
  planes:[
-  {n:'Plan Mensual Esencial',d:'8 posts + 8 historias al mes con línea visual coherente.',p:[null,450000],mes:1},
-  {n:'Plan Mensual Pro',d:'12 posts + 4 reels al mes, con programación de publicaciones incluida.',p:[null,850000],mes:1,top:1,et:'Más elegido'}
+  {n:'Plan Mensual Esencial',d:'8 posts + 8 historias al mes con línea visual coherente.',p:[null,350000],mes:1},
+  {n:'Plan Mensual Pro',d:'12 posts + 4 reels al mes, con programación de publicaciones incluida.',p:[null,620000],mes:1,top:1,et:'Más elegido'}
  ]
 };
 const Y=ES27?1:0;
