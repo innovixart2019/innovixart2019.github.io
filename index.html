@@ -207,6 +207,7 @@ main,header,footer{position:relative;z-index:2}
 .v-cont{position:absolute;top:30px;left:30px;font:700 12px Syne;letter-spacing:.25em;color:var(--gris)}
 
 /* TARIFAS — sección clara */
+#tarifas .moneda{display:inline-flex;gap:6px;margin-top:18px;padding:5px;border-radius:99px;background:#fff;border:1px solid #e6dfd5}#tarifas .moneda button{border:0;background:none;padding:9px 16px;border-radius:99px;font:600 14px/1 inherit;color:#5b5966;cursor:pointer}#tarifas .moneda button.act{background:#140800;color:#fff}
 #tarifas{background:var(--crema);color:var(--tinta);border-radius:48px 48px 0 0;margin-top:40px;padding-bottom:160px;z-index:3}
 #tarifas h2,#tarifas h3{color:var(--tinta)}
 #tarifas .tit p{color:#5b5966}
@@ -534,7 +535,7 @@ body.con-coti .wa-f{bottom:104px}
 <!-- TARIFAS -->
 <section id="tarifas"><div class="wrap">
   <div class="t-cab">
-    <div class="tit"><p class="k rv">Tarifas <span id="t-anio">2026</span></p><h2 class="palabras">Elige, suma y <span class="grad">cotiza al instante.</span></h2><p class="rv">Toca los servicios que necesitas y te armamos el total. Precios en pesos colombianos.</p></div>
+    <div class="tit"><p class="k rv">Tarifas <span id="t-anio">2026</span></p><h2 class="palabras">Elige, suma y <span class="grad">cotiza al instante.</span></h2><p class="rv">Toca los servicios que necesitas y te armamos el total. <span id="t-mon-txt">Precios en pesos colombianos.</span></p><div class="moneda rv" id="moneda" role="group" aria-label="Moneda"><button data-m="COP">COP · Colombia</button><button data-m="USD">USD · Internacional</button></div></div>
     <div class="reloj rv" id="reloj">
       <small>Tarifas 2026 vigentes por</small>
       <div class="cd"><div><b id="cd-d">00</b><span>días</span></div><div><b id="cd-h">00</b><span>horas</span></div><div><b id="cd-m">00</b><span>min</span></div><div><b id="cd-s">00</b><span>seg</span></div></div>
@@ -663,7 +664,14 @@ body.con-coti .wa-f{bottom:104px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fino=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const fmt=n=>'$'+n.toLocaleString('es-CO');
+const q0=new URLSearchParams(location.search);let TZ='';try{TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+let MON=(q0.get('mon')||'').toUpperCase()==='USD'?'USD':(q0.get('mon')||'').toUpperCase()==='COP'?'COP':(TZ&&TZ!=='America/Bogota'?'USD':'COP');
+const fmt=n=>MON==='USD'?'US$'+n.toLocaleString('en-US'):'$'+n.toLocaleString('es-CO');
+/* Tarifas internacionales en dólares (desde dic 2026) */
+const USD={'Kit Emprendedor':70,'Pack Redes Básico':45,'Pack Redes Pro':120,'Pack Contenido Digital':170,'Kit Marca + Contenido':260,'Pack Presencia Pro':330,'Pack Video Local':110,
+'Logo profesional':90,'Branding completo':250,'Tarjeta de presentación':30,'Flyer básico':20,'Flyer premium':30,'PDF / documento':50,'Animación base':25,'Reel básico':30,'Reel creativo / motion':60,
+'Landing Express':250,'Pack Negocio Digital':350,'Web Profesional':450,'WhatsApp Pro':50,'Automatización de formularios':70,'Mantenimiento web':25,
+'Plan Mensual Esencial':180,'Plan Mensual Pro':320};
 
 /* ===== Cambio automático de tarifas: 1 ene 2027 00:01 (hora Colombia, UTC-5) ===== */
 const CAMBIO=Date.UTC(2027,0,1,5,1,0);
@@ -800,12 +808,16 @@ let tx0=null;vis.addEventListener('touchstart',e=>tx0=e.touches[0].clientX,{pass
 
 /* ===== Tarifas: render ===== */
 const sel=new Map();
-function tarjeta(it,cat){const p=it.p[Y];if(p===null)return'';const a=it.a?it.a[Y]:null;
+function tarjeta(it,cat){const p=MON==='USD'?(USD[it.n]??null):it.p[Y];if(p===null)return'';const a=MON==='USD'?null:(it.a?it.a[Y]:null);
   const precio=`${it.desde?'<em>Desde</em>':''}<b>${fmt(p)}</b>${it.mes?'<em>/ mes</em>':''}${a?`<s>${fmt(a)}</s>`:''}`;
   return `<button class="item rv${it.top?' top':''}" data-id="${cat}:${it.n}" data-p="${p}" data-desde="${it.desde?1:0}" aria-pressed="false">${it.et?`<span class="et">${it.et}</span>`:''}<span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>${it.n}</h3><p>${it.d}</p><span class="pr">${precio}</span></button>`}
-Object.keys(T).forEach(cat=>{const html=T[cat].map(it=>tarjeta(it,cat)).join('');
+function render(){sel.clear();if(typeof pintar==='function'&&window._pintOK)pintar();Object.keys(T).forEach(cat=>{const html=T[cat].map(it=>tarjeta(it,cat)).join('');
   $('#p-'+cat).innerHTML=html||`<div class="item" style="grid-column:1/-1;min-height:0"><h3>Planes mensuales a tu medida</h3><p>Durante diciembre cotizamos tu plan mensual según lo que necesites. Escríbenos y te armamos una propuesta.</p><span class="pr"><a class="btn btn-f" href="#brief" style="color:#140800">Cotizar mi plan</a></span></div>`});
 $$('#tarifas .item.rv').forEach((el,i)=>{el.style.transitionDelay=((i%3)*.06)+'s';io.observe(el)});
+$$('#moneda button').forEach(b=>b.classList.toggle('act',b.dataset.m===MON));$('#t-mon-txt').textContent=MON==='USD'?'Precios en dólares (USD) para clientes fuera de Colombia.':'Precios en pesos colombianos.';
+$$('.panel.act .item.rv').forEach(el=>el.classList.add('vis'))}
+render();
+$$('#moneda button').forEach(b=>b.addEventListener('click',()=>{if(MON===b.dataset.m)return;MON=b.dataset.m;render()}));
 
 /* Tabs con píldora animada */
 const pil=$('#pildora');
@@ -819,14 +831,14 @@ document.addEventListener('click',e=>{const it=e.target.closest('.item[data-id]'
   else{sel.set(id,{n:id.split(':')[1],p:+it.dataset.p,desde:it.dataset.desde==='1'});it.classList.add('sel');it.setAttribute('aria-pressed','true');S.sel();if(sel.size===1)toast('Agregado al cotizador ✦')}
   pintar()});
 let totAnt=0;
-function pintar(){const n=sel.size,tot=[...sel.values()].reduce((s,v)=>s+v.p,0),desde=[...sel.values()].some(v=>v.desde);
+window._pintOK=1;function pintar(){const n=sel.size,tot=[...sel.values()].reduce((s,v)=>s+v.p,0),desde=[...sel.values()].some(v=>v.desde);
   $('#coti').classList.toggle('ver',n>0);document.body.classList.toggle('con-coti',n>0);
   const c=$('#c-n');c.textContent=n;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
   $('#c-et').textContent=(desde?'Total estimado desde':'Total estimado')+(n===1?' · 1 servicio':` · ${n} servicios`);
   const t0=performance.now(),de=totAnt;(function f(t){const p=Math.min(1,(t-t0)/500),v=Math.round(de+(tot-de)*(1-Math.pow(1-p,3)));$('#c-t').textContent=fmt(v);if(p<1)requestAnimationFrame(f)})(t0);totAnt=tot}
 $('#c-l').addEventListener('click',()=>{sel.clear();$$('.item.sel').forEach(i=>{i.classList.remove('sel');i.setAttribute('aria-pressed','false')});pintar()});
 $('#c-go').addEventListener('click',()=>{const l=[...sel.values()],tot=l.reduce((s,v)=>s+v.p,0),desde=l.some(v=>v.desde);
-  $('#f-servicio').value='Selección del cotizador';$('#f-presupuesto').value=(desde?'Desde ':'')+fmt(tot)+' COP';
+  $('#f-servicio').value='Selección del cotizador';$('#f-presupuesto').value=(desde?'Desde ':'')+fmt(tot)+(MON==='USD'?' USD':' COP');
   $('#f-desc').value='Me interesa (tarifas '+(ES27?'2027':'2026')+'):\n'+l.map(v=>'• '+v.n+' — '+(v.desde?'desde ':'')+fmt(v.p)).join('\n')+'\n\nDetalles de mi proyecto: ';
   document.getElementById('brief').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>$('#f-nombre').focus({preventScroll:true}),900);S.exito();toast('Tu selección quedó en el brief ✓')});
 
