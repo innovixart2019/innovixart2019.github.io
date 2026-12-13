@@ -668,10 +668,10 @@ const q0=new URLSearchParams(location.search);let TZ='';try{TZ=Intl.DateTimeForm
 let MON=(q0.get('mon')||'').toUpperCase()==='USD'?'USD':(q0.get('mon')||'').toUpperCase()==='COP'?'COP':(TZ&&TZ!=='America/Bogota'?'USD':'COP');
 const fmt=n=>MON==='USD'?'US$'+n.toLocaleString('en-US'):'$'+n.toLocaleString('es-CO');
 /* Tarifas internacionales en dólares (desde dic 2026) */
-const USD={'Kit Emprendedor':70,'Pack Redes Básico':45,'Pack Redes Pro':120,'Pack Contenido Digital':170,'Kit Marca + Contenido':260,'Pack Presencia Pro':330,'Pack Video Local':110,
-'Logo profesional':90,'Branding completo':250,'Tarjeta de presentación':30,'Flyer básico':20,'Flyer premium':30,'PDF / documento':50,'Animación base':25,'Reel básico':30,'Reel creativo / motion':60,
-'Landing Express':250,'Pack Negocio Digital':350,'Web Profesional':450,'WhatsApp Pro':50,'Automatización de formularios':70,'Mantenimiento web':25,
-'Plan Mensual Esencial':180,'Plan Mensual Pro':320};
+const USD={'Kit Emprendedor':35,'Pack Redes Básico':25,'Pack Redes Pro':60,'Pack Contenido Digital':85,'Kit Marca + Contenido':130,'Pack Presencia Pro':165,'Pack Video Local':55,
+'Logo profesional':45,'Branding completo':125,'Tarjeta de presentación':15,'Flyer básico':10,'Flyer premium':15,'PDF / documento':25,'Animación base':15,'Reel básico':15,'Reel creativo / motion':30,
+'Landing Express':125,'Pack Negocio Digital':175,'Web Profesional':225,'WhatsApp Pro':25,'Automatización de formularios':35,'Mantenimiento web':15,
+'Plan Mensual Esencial':90,'Plan Mensual Pro':160};
 
 /* ===== Cambio automático de tarifas: 1 ene 2027 00:01 (hora Colombia, UTC-5) ===== */
 const CAMBIO=Date.UTC(2027,0,1,5,1,0);
