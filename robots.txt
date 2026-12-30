@@ -1,2 +1,5 @@
+User-agent: facebookexternalhit
+Allow: /redes/pauta27/
+
 User-agent: *
 Disallow: /redes/
